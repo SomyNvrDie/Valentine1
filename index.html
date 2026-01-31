@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Will You Be My Valentine? 💕</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #ff9aa2, #ffd3e1);
+      color: #333;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      touch-action: manipulation;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 9vw, 3.8rem);
+      color: white;
+      text-shadow: 0 0 20px rgba(255, 105, 180, 0.9);
+      margin: 0.8rem 1rem;
+      text-align: center;
+      animation: pulse 2.2s infinite;
+      z-index: 10;
+      line-height: 1.1;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 10;
+    }
+
+    button {
+      font-size: clamp(1.5rem, 6vw, 2.2rem);
+      padding: 0.9rem 2.4rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      min-width: 140px;
+    }
+
+    #yesBtn { background: #ff4d6d; color: white; }
+    #yesBtn:hover, #yesBtn:active { background: #ff1a47; transform: scale(1.12); }
+
+    #noBtn { background: #94a3b8; color: white; }
+
+    .heart-balloon {
+      position: absolute;
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      pointer-events: none;
+      animation: float 20s infinite linear;
+      z-index: 5;
+      opacity: 0.85;
+    }
+
+    .heart-balloon:nth-child(odd)  { animation-duration: 24s; }
+    .heart-balloon:nth-child(even) { animation-duration: 18s; }
+
+    @keyframes float {
+      0%   { transform: translateY(110vh) translateX(-10vw) rotate(-10deg); }
+      100% { transform: translateY(-40vh) translateX(40vw) rotate(360deg); }
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50%     { transform: scale(1.06); }
+    }
+
+    #slides-container {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 105, 180, 0.88);
+      color: white;
+      z-index: 100;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .slide {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 90%;
+      height: 85%;
+    }
+
+    .slide.active { display: flex; }
+
+    .photos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1rem 0;
+      width: 100%;
+    }
+
+    .photos img {
+      width:  clamp(110px, 30vw, 190px);
+      height: clamp(110px, 30vw, 190px);
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      border: 4px solid white;
+    }
+
+    .slide-text {
+      font-size: clamp(1.6rem, 6vw, 2.4rem);
+      margin: 1rem 0;
+      max-width: 90%;
+      line-height: 1.4;
+      text-shadow: 0 2px 10px #0006;
+    }
+
+    .final-confession {
+      font-size: clamp(2.5rem, 10vw, 4.5rem);
+      font-weight: bold;
+      margin: 1rem;
+      animation: pulse 3s infinite;
+    }
+
+    .nav-buttons {
+      position: absolute;
+      bottom: 1.5rem;
+      display: flex;
+      gap: 4rem;
+    }
+
+    .nav-btn {
+      font-size: 1.6rem;
+      padding: 0.8rem 1.8rem;
+      background: rgba(255,255,255,0.25);
+      color: white;
+      border: 2px solid white;
+      border-radius: 50px;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    audio { display: none; }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" loop>
+    <!-- REPLACE WITH YOUR REAL MP3 DIRECT LINK from Pixabay or similar -->
+    <source src="https://cdn.pixabay.com/download/audio/2024/.../your-romantic-piano.mp3?filename=chosen-track.mp3" type="audio/mpeg">
+  </audio>
+
+  <h1>Will You Be My Valentine? 💖</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes 💕</button>
+    <button id="noBtn">No 😔</button>
+  </div>
+
+  <div id="slides-container">
+    <!-- Slide 1: 3 photos + your text -->
+    <div class="slide active" id="slide1">
+      <div class="photos">
+        <img src="her1.jpg" alt="her1"> <!-- Pink outfit close-up -->
+        <img src="her2.jpg" alt="her2"> <!-- "What eyes" -->
+        <img src="her3.jpeg" alt="her3"> <!-- Outdoor peach -->
+      </div>
+      <div class="slide-text">
+        
+    Hey Jana Hoping Ki Aapp aache houge like yk i've been thinking kya bnau aur mai bsss aisa hi bna paya ik this is not tooo much 
+    but mai bss ykch krna chahta tha for you ik u r special to me and i want to make u feel special too ik this is not much but i hope u like it 
+    And Hum milne wale hai jald hi hope so ki wo time bhi jldi aye ❤️❤️
+      </div>
+    </div>
+
+    <!-- Slide 2: another 3 photos + your text -->
+    <div class="slide" id="slide2">
+      <div class="photos">
+        <img src="her4.jpeg" alt="her4"> <!-- Blue selfie -->
+        <img src="her5.jpeg" alt="her5"> <!-- Grey embroidered dress -->
+        <img src="her6.jpeg" alt="her6"> <!-- Red/maroon indoor -->
+      </div>
+      <div class="slide-text">
+       Mere paas ispe lagane ki pics nhi milre the kyuki kch log jldi pics bhejte hi nhi hai still i tried my best ik u r beautiful in every outfit and every look
+       ik u r special to me and i want to make u feel special too...
+      </div>
+    </div>
+
+    <!-- Slide 3: Final confession with 1 bigger photo -->
+    <div class="slide" id="slide3">
+      <div class="photos" style="margin-bottom: 1.5rem;">
+        <img src="YOUR_LINK_HERE_1.jpg" alt="Special" style="width: clamp(200px, 50vw, 360px); height: auto; border-radius: 24px; border: 5px solid #fff;">
+      </div>
+      <div class="final-confession">
+        So Jana,<br/>
+        i just wanted to ask you one thing...<br/>
+        Will you be mine forever? 💍
+        Agar jayab haa ho to bta dena apke message ka intezaar rhega ❤️
+        ~~Somy
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn" id="prevBtn" disabled>Previous</button>
+      <button class="nav-btn" id="nextBtn">Next</button>
+    </div>
+  </div>
+
+  <!-- Floating hearts -->
+  <div class="heart-balloon">💞</div>
+  <div class="heart-balloon">❤️</div>
+  <div class="heart-balloon">💗</div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const slidesContainer = document.getElementById('slides-container');
+    const bgMusic = document.getElementById('bgMusic');
+
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let currentSlide = 0;
+
+    function showSlide(index) {
+      slides.forEach((s, i) => s.classList.toggle('active', i === index));
+      prevBtn.disabled = index === 0;
+      nextBtn.textContent = index === slides.length - 1 ? "End 💕" : "Next";
+    }
+
+    function moveNoButton() {
+      const padding = 80;
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+      const x = padding + Math.random() * maxX;
+      const y = padding + Math.random() * maxY;
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top  = y + 'px';
+    }
+
+    noBtn.addEventListener('mouseover', moveNoButton);
+    noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveNoButton(); });
+
+    yesBtn.addEventListener('click', () => {
+      document.querySelector('h1').style.display = 'none';
+      document.querySelector('.buttons').style.display = 'none';
+      slidesContainer.style.display = 'flex';
+      bgMusic.play().catch(() => console.log("Autoplay blocked - normal on first load"));
+      showSlide(0);
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (currentSlide > 0) {
+        currentSlide--;
+        showSlide(currentSlide);
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        showSlide(currentSlide);
+      } else {
+        alert("Thank you for saying YES! I love you ❤️");
+      }
+    });
+  </script>
+
+</body>
+</html>
